@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoQuest - رحلة المستخدم</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --dark: #0a0a1a;
+    --dark2: #12122a;
+    --purple: #6c3baa;
+    --purple2: #9b5de5;
+    --cyan: #00f5ff;
+    --green: #39ff14;
+    --red: #ff3860;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,215,0,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: #eee;
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #2a0a5e 0%, #0a0a1a 70%);
+    padding: 40px 20px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,59,170,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,59,170,0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 50px 50px; }
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.5); }
+  }
+
+  .logo-pixel {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 4vw, 36px);
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold2);
+    position: relative;
+    z-index: 2;
+    animation: glow 2s ease-in-out infinite alternate;
+    margin-bottom: 8px;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold2); }
+    to   { text-shadow: 0 0 30px var(--gold), 0 0 60px var(--gold2), 0 0 80px #fff3; }
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 2.5vw, 22px);
+    color: var(--cyan);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    max-width: 650px;
+    font-size: clamp(13px, 1.8vw, 17px);
+    color: #aaa;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 40px;
+  }
+
+  .scroll-hint {
+    position: relative;
+    z-index: 2;
+    color: var(--gold);
+    font-size: 13px;
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 900;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .section-title span {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7em;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    text-align: center;
+    color: #888;
+    margin-bottom: 50px;
+    font-size: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== JOURNEY STEPS ===== */
+  .journey {
+    background: linear-gradient(180deg, #0a0a1a 0%, #0d0a2a 50%, #0a0a1a 100%);
+    padding: 80px 20px;
+    position: relative;
+  }
+
+  .steps-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 60px;
+    position: relative;
+    animation: fadeSlide 0.6s ease both;
+  }
+
+  .step:nth-child(odd) { flex-direction: row; }
+  .step:nth-child(even) { flex-direction: row-reverse; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-number {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    background: linear-gradient(135deg, var(--purple), var(--purple2));
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 20px var(--purple2);
+    position: relative;
+    z-index: 2;
+  }
+
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    flex: 1;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(108,59,170,0.3), transparent 70%);
+    pointer-events: none;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(108,59,170,0.3);
+    border-color: rgba(255,215,0,0.5);
+  }
+
+  .step-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+
+  .step-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.8;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: rgba(0,245,255,0.1);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+  }
+
+  /* ===== SCREEN MOCKUPS ===== */
+  .screens {
+    background: #08081a;
+    padding: 80px 20px;
+  }
+
+  .screens-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .screen-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .screen-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(108,59,170,0.4);
+  }
+
+  .phone-frame {
+    background: #111;
+    border-radius: 20px;
+    padding: 16px 12px;
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 60px;
+    height: 8px;
+    background: #222;
+    border-radius: 4px;
+    margin: 0 auto 12px;
+  }
+
+  .screen-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gold);
+    font-family: 'Press Start 2P', monospace;
+    padding: 10px;
+    background: #0a0a1a;
+  }
+
+  /* Screen 1: Login */
+  .s1 { background: linear-gradient(160deg, #1a0a3a, #0a1a3a); padding: 20px; min-height: 280px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+  .s1-logo { font-family:'Press Start 2P',monospace; font-size:14px; color:var(--gold); text-shadow:0 0 15px var(--gold); }
+  .s1-avatar { font-size:50px; }
+  .s1-btn { background:linear-gradient(135deg,var(--purple),var(--purple2)); color:white; border:none; padding:10px 28px; border-radius:30px; font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; width:100%; cursor:pointer; border:1px solid var(--gold); }
+  .s1-btn2 { background:transparent; border:1px solid var(--cyan); color:var(--cyan); padding:8px 20px; border-radius:30px; font-size:13px; width:100%; }
+
+  /* Screen 2: Character */
+  .s2 { background: linear-gradient(160deg, #0a2a1a, #1a0a2a); padding: 16px; min-height: 280px; }
+  .s2-title { font-size:12px; color:var(--gold); font-weight:700; margin-bottom:10px; text-align:center; }
+  .s2-char { text-align:center; font-size:48px; margin:8px 0; }
+  .s2-bar-label { font-size:11px; color:#aaa; margin-bottom:3px; }
+  .s2-bar { background:#1a1a3a; border-radius:10px; height:8px; margin-bottom:8px; overflow:hidden; }
+  .s2-bar-fill { height:100%; border-radius:10px; }
+  .s2-stats { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
+  .s2-stat { background:rgba(255,255,255,0.05); border-radius:8px; padding:6px; text-align:center; font-size:11px; color:#ddd; }
+  .s2-stat span { display:block; font-size:16px; }
+
+  /* Screen 3: Map */
+  .s3 { background: linear-gradient(160deg, #1a1a0a, #0a0a2a); padding: 16px; min-height: 280px; }
+  .s3-title { font-size:12px; color:var(--gold); font-weight:700; margin-bottom:12px; text-align:center; }
+  .quest-item { display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.05); border-radius:10px; padding:8px 10px; margin-bottom:8px; border:1px solid transparent; transition:border 0.2s; cursor:pointer; }
+  .quest-item:hover { border-color:var(--gold); }
+  .quest-item.locked { opacity:0.4; }
+  .quest-item.active { border-color:var(--green); background:rgba(57,255,20,0.08); }
+  .quest-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .quest-text { font-size:12px; flex:1; }
+  .quest-xp { font-size:11px; color:var(--gold); }
+
+  /* Screen 4: Battle */
+  .s4 { background: linear-gradient(160deg, #1a0a0a, #0a0a2a); padding: 16px; min-height: 280px; }
+  .s4-title { font-size:11px; color:var(--red); font-weight:700; margin-bottom:8px; text-align:center; font-family:'Press Start 2P',monospace; }
+  .s4-scene { text-align:center; font-size:36px; margin:8px 0; }
+  .s4-dialog { background:rgba(0,0,0,0.5); border:1px solid var(--cyan); border-radius:8px; padding:10px; font-size:12px; color:var(--cyan); margin-bottom:10px; line-height:1.6; }
+  .s4-input { background:#111; border:1px solid var(--purple2); border-radius:8px; padding:8px; font-size:12px; color:white; width:100%; margin-bottom:8px; font-family:'Tajawal',sans-serif; }
+  .s4-btns { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .s4-btn { padding:7px; border-radius:8px; font-size:11px; cursor:pointer; border:none; font-family:'Tajawal',sans-serif; }
+  .s4-btn.speak { background:linear-gradient(135deg,var(--purple),var(--purple2)); color:white; }
+  .s4-btn.hint { background:rgba(255,215,0,0.15); color:var(--gold); border:1px solid var(--gold); }
+
+  /* Screen 5: Rewards */
+  .s5 { background: linear-gradient(160deg, #0a1a0a, #1a1a0a); padding: 16px; min-height: 280px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .s5-trophy { font-size:54px; animation:spin 3s linear infinite; display:block; text-align:center; }
+  @keyframes spin { 0%,100%{transform:rotate(-5deg) scale(1);} 50%{transform:rotate(5deg) scale(1.05);} }
+  .s5-xp { font-family:'Press Start 2P',monospace; font-size:14px; color:var(--green); margin:10px 0; text-align:center; text-shadow:0 0 10px var(--green); }
+  .s5-badges { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .badge { background:rgba(255,215,0,0.1); border:1px solid var(--gold); border-radius:20px; padding:4px 10px; font-size:11px; color:var(--gold); }
+
+  /* ===== RPG SYSTEM ===== */
+  .rpg-system {
+    background: linear-gradient(180deg, #08081a, #0f0830);
+    padding: 80px 20px;
+  }
+
+  .rpg-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .rpg-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(108,59,170,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rpg-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--purple2), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .rpg-card:hover::after { transform: scaleX(1); }
+  .rpg-card:hover { border-color: var(--purple2); background: rgba(108,59,170,0.08); transform: translateY(-4px); }
+
+  .rpg-icon { font-size: 40px; margin-bottom: 14px; display: block; }
+  .rpg-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .rpg-desc { font-size: 13px; color: #aaa; line-height: 1.7; }
+
+  /* ===== COMPARISON ===== */
+  .compare {
+    background: #08081a;
+    padding: 80px 20px;
+  }
+
+  .compare-table {
+    max-width: 700px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .compare-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    background: rgba(108,59,170,0.3);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .compare-header div:last-child { color: var(--gold); }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 12px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    transition: background 0.2s;
+  }
+
+  .compare-row:hover { background: rgba(255,255,255,0.03); }
+  .compare-row .feature { color: #ccc; }
+  .compare-row .old { color: var(--red); text-align: center; }
+  .compare-row .new { color: var(--green); text-align: center; font-weight: 700; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #05050f;
+    text-align: center;
+    padding: 40px 20px;
+    color: #444;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .step { flex-direction: column !important; }
+    .steps-container::before { display: none; }
+    .compare-header, .compare-row { grid-template-columns: 1.5fr 1fr 1fr; font-size: 12px; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="logo-pixel">⚔️ LingoQuest</div>
+  <div class="hero-sub">تعلّم اللغات من خلال المغامرات</div>
+  <p class="hero-desc">
+    مش هتذاكر، هتلعب! تخيّل إنك بطل في لعبة RPG، ومهمتك الوحيدة عشان تعدّي المرحلة إنك تتكلم اللغة صح.
+    ده هو LingoQuest — التطبيق اللي بيحوّل تعلم اللغات لمغامرة حقيقية.
+  </p>
+  <div class="scroll-hint">▼ اسحب للأسفل عشان تكتشف الرحلة كاملة ▼</div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey">
+  <div style="text-align:center; margin-bottom:60px;">
+    <div class="section-title">
+      <span>PLAYER JOURNEY</span>
+      رحلة المستخدم خطوة بخطوة
+    </div>
+    <p class="section-desc">من أول ما تفتح التطبيق لحد ما تبقى محترف في اللغة</p>
+  </div>
+
+  <div class="steps-container">
+
+    <div class="step">
+      <div class="step-number">01</div>
+      <div class="step-card">
+        <span class="step-icon">📲</span>
+        <div class="step-title">تحميل التطبيق وإنشاء الحساب</div>
+        <div class="step-body">
+          بتحمّل التطبيق على موبايلك، وبتعمل حسابك بسرعة. التطبيق بيسألك عن اللغة اللي عايز تتعلمها ومستواك الحالي فيها.
+        </div>
+        <span class="step-badge">⚡ أقل من دقيقتين</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02</div>
+      <div class="step-card">
+        <span class="step-icon">🧙‍♂️</span>
+        <div class="step-title">بناء الشخصية (Character Creation)</div>
+        <div class="step-body">
+          بتختار شكل شخصيتك الافتراضية، اسمها، وخصائصها. الشخصية دي هي "أنت" داخل اللعبة — وكل ما تتعلم أكتر، الشخصية بتتطور معك.
+        </div>
+        <span class="step-badge">🎮 تجربة RPG حقيقية</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03</div>
+      <div class="step-card">
+        <span class="step-icon">🗺️</span>
+        <div class="step-title">اختيار المهمة (Quest Selection)</div>
+        <div class="step-body">
+          بدل "الدرس الخامس"، بتشوف خريطة مهمات: "التفاوض في سوق بكين"، "مقابلة شغل بالإنجليزي"، "طلب طعام في مطعم ياباني". كل مهمة ليها مستوى وـ XP مختلفة.
+        </div>
+        <span class="step-badge">🎯 سيناريوهات حياتية حقيقية</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">04</div>
+      <div class="step-card">
+        <span class="step-icon">🎙️</span>
+        <div class="step-title">التنفيذ — الكلام فعلاً! (Speak to Win)</div>
+        <div class="step-body">
+          ده قلب التطبيق. بتدخل في محادثة صوتية تفاعلية مع ذكاء اصطناعي بيمثل شخصية اللعبة. لازم تتكلم بالصح عشان "تكمل المهمة". لو غلطت، التطبيق بيصحح ليك فوراً ويشرح.
+        </div>
+        <span class="step-badge">🤖 AI محادثة ذكية</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">05</div>
+      <div class="step-card">
+        <span class="step-icon">⚔️</span>
+        <div class="step-title">Boss Fights — امتحانات المستوى</div>
+        <div class="step-body">
+          كل مرحلة بتتختم بـ "Boss Fight" — ده موقف معقد زي "إجراء مقابلة عمل كاملة" أو "التفاوض على صفقة تجارية". لو نجحت، بتفتح مرحلة جديدة وخريطة جديدة.
+        </div>
+        <span class="step-badge">🏆 اختبار حقيقي للمستوى</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">06</div>
+      <div class="step-card">
+        <span class="step-icon">🌟</span>
+        <div class="step-title">المكافآت والتطور (Rewards & Leveling)</div>
+        <div class="step-body">
+          بعد كل مهمة ناجحة بتاخد نقاط XP، وبتفتح باجات جديدة، وشخصيتك بترتفع مستوى. في لوحة صدارة بتتنافس فيها مع أصحابك.
+        </div>
+        <span class="step-badge">🎖️ نظام مكافآت محفّز</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCREEN MOCKUPS -->
+<section class="screens">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-title" style="text-align:center; margin-bottom:8px;">
+      <span>APP SCREENS</span>
+      شكل الشاشات داخل التطبيق
+    </div>
+    <p class="section-desc">تصور للواجهة الفعلية للتطبيق</p>
+
+    <div class="screens-grid">
+
+      <!-- Screen 1: Welcome -->
+      <div class="screen-card">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="s1">
+            <div class="s1-logo">LingoQuest</div>
+            <div style="font-size:11px; color:var(--cyan); margin-bottom:10px;">ابدأ مغامرتك اللغوية ⚔️</div>
+            <div class="s1-avatar">🧙‍♂️</div>
+            <button class="s1-btn">ابدأ المغامرة مجاناً</button>
+            <button class="s1-btn2">تسجيل الدخول</button>
+            <div style="font-size:10px; color:#555;">Google · Apple · Facebook</div>
+          </div>
+        </div>
+        <div class="screen-label">شاشة الترحيب</div>
+      </div>
+
+      <!-- Screen 2: Character -->
+      <div class="screen-card">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="s2">
+            <div class="s2-title">⚔️ شخصيتك - Level 3</div>
+            <div class="s2-char">🧝‍♀️</div>
+            <div style="font-size:13px; color:var(--cyan); text-align:center; margin-bottom:8px;">Nora the Linguist</div>
+            <div class="s2-bar-label">XP: 340 / 500</div>
+            <div class="s2-bar"><div class="s2-bar-fill" style="width:68%; background:linear-gradient(90deg,var(--purple2),var(--cyan));"></div></div>
+            <div class="s2-bar-label">Confidence: 75%</div>
+            <div class="s2-bar"><div class="s2-bar-fill" style="width:75%; background:linear-gradient(90deg,var(--gold2),var(--green));"></div></div>
+            <div class="s2-stats">
+              <div class="s2-stat"><span>🈲</span>صيني: B1</div>
+              <div class="s2-stat"><span>🏆</span>12 مهمة</div>
+              <div class="s2-stat"><span>🔥</span>7 أيام</div>
+              <div class="s2-stat"><span>⭐</span>3 باجة</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">شاشة الشخصية</div>
+      </div>
+
+      <!-- Screen 3: Quest Map -->
+      <div class="screen-card">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="s3">
+            <div class="s3-title">🗺️ خريطة المهمات - بكين</div>
+            <div class="quest-item active">
+              <div class="quest-dot" style="background:var(--green);"></div>
+              <div class="quest-text">التفاوض في السوق الشعبي</div>
+              <div class="quest-xp">+80 XP</div>
+            </div>
+            <div class="quest-item active">
+              <div class="quest-dot" style="background:var(--gold);"></div>
+              <div class="quest-text">طلب الطعام في مطعم</div>
+              <div class="quest-xp">+60 XP</div>
+            </div>
+            <div class="quest-item locked">
+              <div class="quest-dot" style="background:#555;"></div>
+              <div class="quest-text">🔒 مقابلة عمل رسمية</div>
+              <div class="quest-xp">+150 XP</div>
+            </div>
+            <div class="quest-item locked">
+              <div class="quest-dot" style="background:#555;"></div>
+              <div class="quest-text">🔒 Boss: صفقة تجارية</div>
+              <div class="quest-xp">+300 XP</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">خريطة المهمات</div>
+      </div>
+
+      <!-- Screen 4: Battle/Speaking -->
+      <div class="screen-card">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="s4">
+            <div class="s4-title">⚔️ QUEST ACTIVE</div>
+            <div class="s4-scene">🏪🧑‍🤝‍🧑</div>
+            <div style="font-size:10px; color:#aaa; text-align:center; margin-bottom:8px;">سوق بكين الشعبي</div>
+            <div class="s4-dialog">
+              البائع: 这件衣服多少钱？<br>
+              <span style="color:#aaa; font-size:11px;">"كام سعر الهدوم دي؟"</span>
+            </div>
+            <input class="s4-input" value="这件... 太贵了！" readonly>
+            <div class="s4-btns">
+              <button class="s4-btn speak">🎙️ اتكلم</button>
+              <button class="s4-btn hint">💡 تلميح</button>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">شاشة المحادثة</div>
+      </div>
+
+      <!-- Screen 5: Win -->
+      <div class="screen-card">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="s5">
+            <span class="s5-trophy">🏆</span>
+            <div style="font-size:14px; font-weight:700; color:white; margin-top:8px;">أتممت المهمة!</div>
+            <div style="font-size:12px; color:#aaa; margin:4px 0 8px;">التفاوض في السوق - بكين</div>
+            <div class="s5-xp">+80 XP !</div>
+            <div style="font-size:12px; color:#aaa; margin-bottom:8px;">باجات جديدة:</div>
+            <div class="s5-badges">
+              <div class="badge">🈲 مفاوض</div>
+              <div class="badge">⚡ سريع</div>
+              <div class="badge">🔥 متحمس</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">شاشة الفوز</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RPG SYSTEM -->
+<section class="rpg-system">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div class="section-title" style="text-align:center; margin-bottom:8px;">
+      <span>GAME MECHANICS</span>
+      نظام اللعبة والـ RPG
+    </div>
+    <p class="section-desc">العناصر اللي بتخلي التطبيق مختلف عن أي تطبيق تاني</p>
+
+    <div class="rpg-grid">
+      <div class="rpg-card">
+        <span class="rpg-icon">🧙‍♂️</span>
+        <div class="rpg-title">شخصية قابلة للتطوير</div>
+        <div class="rpg-desc">شخصيتك بتكبر وتتطور كلما تعلمت. بتاخد مستويات، وملابس جديدة، وقدرات لغوية.</div>
+      </div>
+      <div class="rpg-card">
+        <span class="rpg-icon">🗺️</span>
+        <div class="rpg-title">خريطة العالم</div>
+        <div class="rpg-desc">كل لغة ليها "عالم" خاص بيها مقسّم لمدن ومناطق. تفتح مناطق جديدة كلما تقدمت.</div>
+      </div>
+      <div class="rpg-card">
+        <span class="rpg-icon">⚔️</span>
+        <div class="rpg-title">نظام Boss Fights</div>
+        <div class="rpg-desc">امتحانات المستوى بتيجي على شكل "معارك" مع شخصيات صعبة بتتطلب جمل متقدمة ومواقف معقدة.</div>
+      </div>
+      <div class="rpg-card">
+        <span class="rpg-icon">🎖️</span>
+        <div class="rpg-title">نظام XP والباجات</div>
+        <div class="rpg-desc">نقاط XP بتتراكم مع كل محادثة ناجحة. الباجات بتتعرض في بروفايلك وبتبيّن مستواك للآخرين.</div>
+      </div>
+      <div class="rpg-card">
+        <span class="rpg-icon">👥</span>
+        <div class="rpg-title">Co-op Quests</div>
+        <div class="rpg-desc">تقدر تعمل مهمات مع صاحبك، وكل واحد فيكم بياخد دور في المحادثة. تعلم جماعي وممتع.</div>
+      </div>
+      <div class="rpg-card">
+        <span class="rpg-icon">🏅</span>
+        <div class="rpg-title">لوحة الصدارة</div>
+        <div class="rpg-desc">Leaderboard أسبوعي بتتنافس فيه مع أصحابك وكل المستخدمين. التنافس بيحفزك تكمل.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="compare">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div class="section-title" style="text-align:center; margin-bottom:8px;">
+      <span>WHY LINGOQUEST?</span>
+      إيه الفرق بين LingoQuest وغيره؟
+    </div>
+    <p class="section-desc" style="margin-bottom:40px;">مقارنة مع طرق التعلم التقليدية</p>
+
+    <div class="compare-table">
+      <div class="compare-header">
+        <div>الميزة</div>
+        <div style="text-align:center; color:var(--red);">التعلم التقليدي</div>
+        <div style="text-align:center; color:var(--gold);">LingoQuest ⚔️</div>
+      </div>
+      <div class="compare-row"><div class="feature">ممارسة الكلام الفعلي</div><div class="old">❌ نادرة</div><div class="new">✅ في كل مهمة</div></div>
+      <div class="compare-row"><div class="feature">التحفيز والاستمرارية</div><div class="old">❌ ممل</div><div class="new">✅ نظام ألعاب</div></div>
+      <div class="compare-row"><div class="feature">سيناريوهات حياتية</div><div class="old">❌ نظرية فقط</div><div class="new">✅ حقيقية 100%</div></div>
+      <div class="compare-row"><div class="feature">التغلب على رهبة الكلام</div><div class="old">❌ لا يعالجها</div><div class="new">✅ بيئة آمنة للخطأ</div></div>
+      <div class="compare-row"><div class="feature">التكلفة</div><div class="old">💸 غالي (مدرس خاص)</div><div class="new">✅ Freemium</div></div>
+      <div class="compare-row"><div class="feature">التطور الواضح والمرئي</div><div class="old">❌ مش واضح</div><div class="new">✅ XP + Levels</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); margin-bottom:12px;">⚔️ LingoQuest</div>
+  مشروع ريادة أعمال — تصور بصري لفكرة المشروع
+  <br><br>
+  <span>تعلّم اللغات لم يكن بهذه المتعة من قبل ✨</span>
+</footer>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      top: ${Math.random()*100}%;
+      right: ${Math.random()*100}%;
+      width: ${Math.random()*2+1}px;
+      height: ${Math.random()*2+1}px;
+      animation-delay: ${Math.random()*3}s;
+      animation-duration: ${Math.random()*2+2}s;
+    `;
+    starsEl.appendChild(star);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.opacity = '1';
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step-card, .rpg-card, .screen-card').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
